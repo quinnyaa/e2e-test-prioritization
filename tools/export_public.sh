@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Export the reproducible part of the project (code, data, models, results, stage-8 protocol)
 # into a separate folder that is a git repository for the public GitHub copy.
-# The thesis text, notes with drafts, university templates and local environments are NOT exported.
+# The thesis goes as a public PDF only (thesis/build_public.py); its Markdown drafts, working notes,
+# university templates and local environments are NOT exported.
 #
 #   bash tools/export_public.sh            # -> public-repo/ (created or refreshed)
 set -euo pipefail
@@ -50,6 +51,10 @@ done
 # Stage-8 preregistration protocol (read by ml/check_frozen.py).
 mkdir -p "$OUT/notes"
 cp "$ROOT/notes/stage8-protocol.md" "$OUT/notes/"
+
+# Thesis: public PDF built by thesis/build_public.py.
+mkdir -p "$OUT/thesis"
+cp "$ROOT/thesis/build/thesis-public.pdf" "$OUT/thesis/Brovdi_master_thesis_2026.pdf"
 
 cp "$ROOT/tools/public/README.md" "$OUT/README.md"
 cp "$ROOT/tools/public/gitignore" "$OUT/.gitignore"

@@ -3,12 +3,14 @@
 Reproducibility package of a master's thesis (2026): a controlled change history of a web application,
 a Playwright E2E suite, mutation-based defect injection, and ML models that rank and select tests per commit.
 
-The thesis text itself is not part of this repository.
+Thesis text (PDF, in Ukrainian): [`thesis/Brovdi_master_thesis_2026.pdf`](thesis/Brovdi_master_thesis_2026.pdf) –
+Vitalii Brovdi, Uzhhorod National University, 2026.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
+| `thesis/` | Text of the master's thesis (PDF, public copy) |
 | `sut/` | System under test: Node.js, TypeScript, Express, EJS, SQLite; Vitest unit tests |
 | `tests/` | 36 Playwright E2E tests, test metadata `manifest.json`, result normalization and rerun scripts |
 | `mutation/` | StrykerJS setup and mutant list, manual defects `manual/*.patch`, pilot, commit-history simulator `sim/` |
