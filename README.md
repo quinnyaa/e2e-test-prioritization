@@ -1,16 +1,43 @@
-# ML-based selection and prioritization of E2E tests for a web application
+# Smarter test runs with machine learning
 
-Reproducibility package of a master's thesis (2026): a controlled change history of a web application,
-a Playwright E2E suite, mutation-based defect injection, and ML models that rank and select tests per commit.
+**Master's thesis project by Vitalii Brovdi** (Uzhhorod National University, 2026).
 
-Thesis text (PDF, in Ukrainian): [`thesis/Brovdi_master_thesis_2026.pdf`](thesis/Brovdi_master_thesis_2026.pdf) –
-Vitalii Brovdi, Uzhhorod National University, 2026.
+Running every browser test after every code change is slow. This project predicts which tests are most likely
+to fail for a given change, then runs those first or runs only those.
+
+📄 **[Read the master's thesis (PDF, in Ukrainian)](thesis/Brovdi_master_thesis_2026.pdf)**
+
+## What is inside
+
+- **A web shop** built as the application to test (Node.js, TypeScript, Express, SQLite)
+- **36 end-to-end tests** in Playwright
+- **A simulated project history**: 600 commits with injected bugs, and the full test suite run on each one
+- **Machine learning models** (Python) that rank tests by risk of failure
+- **A command-line tool** that picks the tests for a commit and runs them in Playwright
+
+## Results
+
+- With a time budget, the model caught **86% of new bugs using 41% of the full test time**.
+- It ranked tests better than a published history-based method (APFD, a score for finding failures early:
+  0.89 vs 0.77), but about the same as a well-designed combined rule (0.87).
+- The goal set in advance, 90% of new bugs in 30% of the time, was not reached. For picking tests, a simple rule
+  based on changed files did best (95% of new bugs in 40% of the time). The thesis explains why.
+
+## Also here: bachelor's thesis
+
+📄 **[Research on the Effectiveness of Software Testing Methods (PDF, in English)](thesis/Software_Testing_Methods_Effectiveness.pdf)**:
+manual vs automated testing of an online gaming platform with Selenium, Python, JMeter and GitHub Actions.
+Only the document is included; all code and data in this repository belong to the master's thesis.
+
+---
+
+# Technical details
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `thesis/` | Text of the master's thesis (PDF, public copy) |
+| `thesis/` | Master's thesis (public copy) and bachelor's thesis, PDF |
 | `sut/` | System under test: Node.js, TypeScript, Express, EJS, SQLite; Vitest unit tests |
 | `tests/` | 36 Playwright E2E tests, test metadata `manifest.json`, result normalization and rerun scripts |
 | `mutation/` | StrykerJS setup and mutant list, manual defects `manual/*.patch`, pilot, commit-history simulator `sim/` |

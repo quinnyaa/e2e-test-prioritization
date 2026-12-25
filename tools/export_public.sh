@@ -55,6 +55,8 @@ cp "$ROOT/notes/stage8-protocol.md" "$OUT/notes/"
 # Thesis: public PDF built by thesis/build_public.py.
 mkdir -p "$OUT/thesis"
 cp "$ROOT/thesis/build/thesis-public.pdf" "$OUT/thesis/Brovdi_master_thesis_2026.pdf"
+# Bachelor's thesis: the document only, unchanged.
+cp "$ROOT/tools/public/Software_Testing_Methods_Effectiveness.pdf" "$OUT/thesis/"
 
 cp "$ROOT/tools/public/README.md" "$OUT/README.md"
 cp "$ROOT/tools/public/gitignore" "$OUT/.gitignore"
