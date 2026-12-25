@@ -5,7 +5,7 @@
 Running every browser test after every code change is slow. This project predicts which tests are most likely
 to fail for a given change, then runs those first or runs only those.
 
-📄 **[Read the master's thesis (PDF, in Ukrainian)](thesis/Brovdi_master_thesis_2026.pdf)**
+📄 **[Read the master's thesis (PDF, English translation)](thesis/Brovdi_master_thesis_2026_en.pdf)** · [Ukrainian original](thesis/Brovdi_master_thesis_2026.pdf)
 
 ## What is inside
 
@@ -37,7 +37,7 @@ Only the document is included; all code and data in this repository belong to th
 
 | Path | Contents |
 |---|---|
-| `thesis/` | Master's thesis (public copy) and bachelor's thesis, PDF |
+| `thesis/` | Master's thesis (Ukrainian original, public copy, and English translation) and bachelor's thesis, PDF |
 | `sut/` | System under test: Node.js, TypeScript, Express, EJS, SQLite; Vitest unit tests |
 | `tests/` | 36 Playwright E2E tests, test metadata `manifest.json`, result normalization and rerun scripts |
 | `mutation/` | StrykerJS setup and mutant list, manual defects `manual/*.patch`, pilot, commit-history simulator `sim/` |
